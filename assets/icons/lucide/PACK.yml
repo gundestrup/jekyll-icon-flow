@@ -5,8 +5,8 @@ pack: lucide
 upstream_repo: lucide-icons/lucide
 upstream_url: https://lucide.dev
 license: ISC
-version: 1.84.0
-vendored: '2026-11-30'
+version: 1.88.0
+vendored: '2026-12-07'
 aliases:
   home: house
   triangle-alert: triangle-exclamation-point
@@ -28,7 +28,7 @@ icons:
   folder: f0d92b94b797a8ab7d4c4ae33c3236c47f64068351b4e14bdb5014ee42898a39
   home: 28216c479005731ef5e382e7d8627eda2b129b019eb1f3d9de9f5915576d448e
   info: bc977a64eb96f3e9c1041ffd09a3fceb70e3e65c02b571f76064062ed31f3cb9
-  link: 4f3237183dcaabfac92f4e94c776a9a9e45c3c5e77a921061a6b34b61eb5413f
+  link: 604dce535fd3ee991fbb0444c22f9c0ae7f41b8b035c83cc34455fd3894f7198
   mail: 3236a51d5b8ce9b0528cf2e6ad07e527bd636dded6f5a9d656072052b99caea8
   map-pin: 16f1042a62f1bda20ebab8bfc1cb79c0be285c980dea6c2c733a17902631405b
   map: 41300a8ef2c2a4cf36ec3f8a730bcb4754543889eb23b98e7435de7a0757752d
