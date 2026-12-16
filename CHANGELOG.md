@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- `bigdecimal` is now a runtime dependency so the packaged gem can load
+  Liquid on Ruby 3.4, where it is no longer a default gem.
+
 ### Changed
 
 - Dev-tooling bump: `rubocop` 1.92.2 → 1.92.3 (plus transitive `parser` 3.3.14.0, `prism` 2.1.0, `rubocop-ast` 1.53.0, `regexp_parser` 2.13.4).

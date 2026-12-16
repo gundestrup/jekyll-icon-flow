@@ -40,5 +40,6 @@ Gem::Specification.new do |spec|
                    "interface.yml"]
   spec.require_paths = ["lib"]
 
+  spec.add_dependency "bigdecimal", ">= 3.1", "< 5.0"
   spec.add_dependency "jekyll", ">= 4.0", "< 5.0"
 end
