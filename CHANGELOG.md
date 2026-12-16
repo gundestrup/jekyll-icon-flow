@@ -6,6 +6,9 @@
 
 - `bigdecimal` is now a runtime dependency so the packaged gem can load
   Liquid on Ruby 3.4, where it is no longer a default gem.
+- CI: the Semgrep job installs the pinned release through `pipx` instead of
+  pulling the Docker Hub image, avoiding anonymous registry auth/rate-limit
+  failures.
 
 ### Changed
 
