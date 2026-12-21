@@ -5,8 +5,8 @@ pack: lucide
 upstream_repo: lucide-icons/lucide
 upstream_url: https://lucide.dev
 license: ISC
-version: 1.91.0
-vendored: '2026-12-14'
+version: 1.94.0
+vendored: '2026-12-21'
 aliases:
   home: house
   triangle-alert: triangle-exclamation-point
