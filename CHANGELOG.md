@@ -9,6 +9,8 @@
 
 ### Fixed
 
+- CI: the dependency audit now checks the lockfile each job installs. The
+  Jekyll 4.0 and 4.2 jobs used to re-check the main `Gemfile.lock`.
 - `bigdecimal` is now a runtime dependency so the packaged gem can load
   Liquid on Ruby 3.4, where it is no longer a default gem.
 - CI: the Semgrep job installs the pinned release through `pipx` instead of

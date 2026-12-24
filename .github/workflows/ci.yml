@@ -43,8 +43,10 @@ jobs:
         if: matrix.leg.gemfile == 'Gemfile'
         run: pipx install semgrep==1.182.0
 
+      # bundle-audit reads ./Gemfile.lock unless told otherwise, so point it at
+      # the lockfile this leg actually installs.
       - name: Audit Ruby dependencies
-        run: bundle exec bundle-audit check --update
+        run: bundle exec bundle-audit check --update --gemfile-lock "${BUNDLE_GEMFILE}.lock"
 
       - name: Run checks
         run: |
