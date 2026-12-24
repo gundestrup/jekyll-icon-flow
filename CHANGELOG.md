@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Security
+
+- Jekyll 4.0 and 4.2 CI lockfiles: `addressable` 2.9.2 → 2.10.0
+  (15 advisories, including CVE-2026-141538 and GHSA-w5p3-7836-69vh).
+
 ### Fixed
 
 - `bigdecimal` is now a runtime dependency so the packaged gem can load
