@@ -53,24 +53,34 @@ class InterfaceManifestTest < IconFlowTest
             Dir[File.join(ROOT, "docs/**/*.md")])
            .map { |f| File.read(f) }.join("\n")
 
-    missing = []
-    INTERFACE["tags"].each do |tag, spec|
-      missing << "tag `#{tag}`" unless docs.match?(/\b#{tag}\b/)
-      spec["params"].each do |param|
-        missing << "#{tag} param `#{param}:`" unless docs.match?(/\b#{param}\s*:/)
-      end
-    end
-    INTERFACE["config"].each do |section, keys|
-      keys.each do |key|
-        missing << "#{section} config `#{key}`" unless docs.match?(/\b#{key}\b/)
-      end
-    end
-    INTERFACE["enums"].each do |setting, values|
-      values.each do |value|
-        missing << "#{setting} value `#{value}`" unless docs.match?(/\b#{Regexp.escape(value)}\b/)
-      end
-    end
+    missing = undocumented_tags(docs) +
+              undocumented_config(docs) +
+              undocumented_enums(docs)
 
     assert_empty missing, "interface items missing from docs:\n  #{missing.join("\n  ")}"
+  end
+
+  private
+
+  def undocumented_tags(docs)
+    INTERFACE["tags"].flat_map do |tag, spec|
+      params = spec["params"].reject { |p| docs.match?(/\b#{p}\s*:/) }
+      params.map { |p| "#{tag} param `#{p}:`" }
+        .tap { |list| list.unshift("tag `#{tag}`") unless docs.match?(/\b#{tag}\b/) }
+    end
+  end
+
+  def undocumented_config(docs)
+    INTERFACE["config"].flat_map do |section, keys|
+      keys.reject { |key| docs.match?(/\b#{key}\b/) }
+          .map { |key| "#{section} config `#{key}`" }
+    end
+  end
+
+  def undocumented_enums(docs)
+    INTERFACE["enums"].flat_map do |setting, values|
+      values.reject { |v| docs.match?(/\b#{Regexp.escape(v)}\b/) }
+            .map { |v| "#{setting} value `#{v}`" }
+    end
   end
 end
