@@ -66,7 +66,7 @@ class InterfaceManifestTest < IconFlowTest
     INTERFACE["tags"].flat_map do |tag, spec|
       params = spec["params"].reject { |p| docs.match?(/\b#{p}\s*:/) }
       params.map { |p| "#{tag} param `#{p}:`" }
-        .tap { |list| list.unshift("tag `#{tag}`") unless docs.match?(/\b#{tag}\b/) }
+            .tap { |list| list.unshift("tag `#{tag}`") unless docs.match?(/\b#{tag}\b/) }
     end
   end
 
